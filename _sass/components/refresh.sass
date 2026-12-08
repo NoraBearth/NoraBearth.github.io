@@ -1,0 +1,248 @@
+// Modern refresh layered on top of the Indigo theme.
+// Uses the palette in base/variables(-dark).sass so light & dark both work.
+
+body
+	font-family: $fontSans
+	color: $alpha
+	background: $omega
+	-webkit-font-smoothing: antialiased
+
+h1, h2, h3
+	font-family: $fontSerif
+	letter-spacing: -0.01em
+	font-weight: 600
+
+p, ul li, ol li
+	font-weight: 400
+	color: $alpha
+
+a
+	color: $delta
+	font-weight: 500
+	text-decoration: none
+	transition: color .2s ease
+
+	&:hover
+		text-decoration: underline
+		text-underline-offset: 3px
+
+::selection
+	background: $accentSoft
+
+// ---------- Header (home + research) ----------
+.header-home
+	padding-top: 10px
+
+	> .link > .selfie,
+	> .link > .selfie:hover
+		width: 148px
+		height: 148px
+		object-fit: cover
+		margin-bottom: 22px
+		border: 4px solid $surface
+		box-shadow: 0 0 0 1px $epsilon, 0 10px 30px $shadow
+		opacity: 1
+		transition: transform .25s ease
+
+	> .link > .selfie:hover
+		transform: scale(1.03)
+
+	> .title
+		font-size: 4.4rem
+		font-weight: 700
+		margin: 0 0 10px
+
+		@media #{$mobile}
+			font-size: 3.4rem
+
+	> .description
+		font-family: $fontSans
+		font-size: 1.8rem
+		font-weight: 400
+		color: $gama
+		margin-bottom: 24px
+
+// ---------- Social icons as round buttons ----------
+.social-links
+	display: flex
+	justify-content: center
+	gap: 10px
+
+	> .link
+		display: inline-flex
+		align-items: center
+		justify-content: center
+		width: 40px
+		height: 40px
+		border-radius: 50%
+		background: $surface
+		border: 1px solid $epsilon
+		color: $beta
+		font-size: 1.6rem
+		transition: all .2s ease
+
+		&:hover
+			color: $delta
+			border-color: $delta
+			background: $accentSoft
+			transform: translateY(-2px)
+			text-decoration: none
+
+// ---------- Navigation ----------
+.nav-home
+	margin-top: 36px
+
+	> .list
+		display: flex
+		flex-wrap: wrap
+		justify-content: center
+		gap: 12px
+
+		> .item > .link
+			width: auto
+			font-size: 1.6rem
+			font-weight: 500
+			padding: 10px 24px
+			border-radius: 999px
+			border: 1px solid $epsilon
+			background: $surface
+			color: $beta
+			box-shadow: 0 1px 2px $shadow
+			transition: all .2s ease
+
+			&:hover
+				color: $delta
+				border-color: $delta
+				background: $accentSoft
+				text-decoration: none
+				transform: translateY(-1px)
+
+.nav
+	top: 16px
+	right: 16px
+
+	> .list
+		display: flex
+		gap: 4px
+		padding: 4px
+		background: $surface
+		border: 1px solid $epsilon
+		border-radius: 999px
+		box-shadow: 0 1px 3px $shadow
+
+		> .item > .link
+			font-size: 1.4rem
+			font-weight: 500
+			color: $alpha
+			padding: 6px 14px
+			border-radius: 999px
+
+			&:hover
+				color: $delta
+				background: $accentSoft
+				text-decoration: none
+
+// ---------- Pages ----------
+.page,
+.home
+	margin-top: 110px
+
+.page > h1
+	font-size: 3.6rem
+	margin-bottom: 4rem
+
+.research
+	margin-top: 100px
+
+	> h2
+		font-size: 2.4rem
+		margin: 56px 0 18px
+		padding-bottom: 10px
+		border-bottom: 1px solid $epsilon
+
+// About page
+.about
+	> p > img
+		width: 200px
+		height: 200px
+		object-fit: cover
+		border-radius: 50%
+		border: 4px solid $surface
+		box-shadow: 0 0 0 1px $epsilon, 0 10px 30px $shadow
+		margin: 0 auto 32px
+
+	> p
+		font-size: 1.75rem
+		line-height: 1.8
+		text-align: left !important
+
+// ---------- Research paper cards ----------
+.papers
+	list-style: none
+	padding: 0
+	margin: 0
+	display: grid
+	gap: 14px
+
+	> .paper
+		margin: 0
+		padding: 18px 22px
+		background: $surface
+		border: 1px solid $epsilon
+		border-left: 3px solid $delta
+		border-radius: 10px
+		box-shadow: 0 1px 2px $shadow
+		line-height: 1.5
+		transition: transform .2s ease, box-shadow .2s ease
+
+		&:hover
+			transform: translateY(-2px)
+			box-shadow: 0 8px 24px $shadow
+
+.paper-title
+	display: block
+	font-family: $fontSerif
+	font-size: 1.85rem
+	font-weight: 600
+	color: $beta
+	margin-bottom: 6px
+
+.paper-meta
+	display: block
+	font-size: 1.45rem
+	color: $gama
+
+	em
+		color: $alpha
+
+.paper-links
+	display: flex
+	flex-wrap: wrap
+	gap: 8px
+	margin-top: 12px
+
+	> a
+		display: inline-flex
+		align-items: center
+		gap: 6px
+		font-size: 1.3rem
+		font-weight: 500
+		padding: 4px 12px
+		border-radius: 999px
+		background: $accentSoft
+		color: $delta
+
+		&:hover
+			text-decoration: none
+			filter: brightness(0.95)
+
+// ---------- Footer ----------
+.footer-main
+	margin-top: 70px
+	color: $gama
+
+	&:before
+		display: none
+
+	> .extra > .link
+		color: $alpha
